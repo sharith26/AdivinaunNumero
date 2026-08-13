@@ -19,7 +19,6 @@ body {
   box-shadow: 0 4px 18px rgba(20, 30, 60, 0.08);
 }
 
-/* ===== BANNER ===== */
 .banner {
   background: linear-gradient(120deg, #3a5bf0, #2c46c9);
   padding: 22px 28px;
@@ -53,7 +52,6 @@ body {
   margin: 0;
 }
 
-/* ===== CONTENT ===== */
 .content {
   display: grid;
   grid-template-columns: 300px 1fr;
@@ -70,7 +68,6 @@ body {
   gap: 8px;
 }
 
-/* ===== CONFIGURACIÓN ===== */
 .field {
   margin-bottom: 16px;
 }
@@ -136,7 +133,6 @@ body {
   line-height: 1.4;
 }
 
-/* ===== SIMULACIÓN ===== */
 .input-row {
   display: flex;
   gap: 10px;
@@ -162,7 +158,6 @@ body {
   background: #17924d;
 }
 
-/* ===== STATS ROW ===== */
 .stats-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -230,7 +225,6 @@ body {
   border-radius: 999px;
 }
 
-/* ===== HISTORIAL ===== */
 .history-card {
   background: #f7f8fb;
   border: 1px solid #e5e8ee;
@@ -276,7 +270,6 @@ tbody tr:last-child td {
 .msg-high { color: #e07b00; font-weight: 600; }
 .msg-correct { color: #1cae5c; font-weight: 600; }
 
-/* ===== RESPONSIVE ===== */
 @media (max-width: 760px) {
   .content {
     grid-template-columns: 1fr;
