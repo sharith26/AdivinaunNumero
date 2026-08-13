@@ -3,268 +3,122 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Adivina el Número</title>
-<style>
-  * { box-sizing: border-box; }
-
-  body {
-    margin: 0;
-    min-height: 100vh;
-    background: #f4f5f7;
-    color: #23272f;
-    font-family: Arial, Helvetica, sans-serif;
-    padding: 40px 20px;
-  }
-
-  .game-header {
-    text-align: center;
-    max-width: 600px;
-    margin: 0 auto 36px;
-  }
-
-  .game-header h1 {
-    font-size: 1.9rem;
-    margin: 0 0 8px;
-    color: #2b6cb0;
-  }
-
-  .subtitle {
-    color: #6b7280;
-    font-size: 0.95rem;
-    margin: 0;
-  }
-
-  .board {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    gap: 24px;
-    max-width: 860px;
-    margin: 0 auto;
-    align-items: start;
-  }
-
-  .vs {
-    align-self: center;
-    font-weight: bold;
-    font-size: 0.85rem;
-    color: #9ca3af;
-    border: 1px solid #d1d5db;
-    border-radius: 50%;
-    width: 40px;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #fff;
-  }
-
-  .card {
-    background: #ffffff;
-    border: 1px solid #e2e5ea;
-    border-radius: 10px;
-    padding: 24px;
-  }
-
-  .card-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 18px;
-  }
-
-  .card-header h2 {
-    font-size: 1.15rem;
-    margin: 0;
-  }
-
-  .badge {
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    color: #2b6cb0;
-    border: 1px solid #bcd6f0;
-    background: #eaf2fb;
-    border-radius: 999px;
-    padding: 3px 10px;
-  }
-
-  .badge-alt {
-    color: #0f766e;
-    border-color: #b8e6df;
-    background: #eafbf7;
-  }
-
-  .field {
-    margin-bottom: 14px;
-  }
-
-  .field label {
-    display: block;
-    font-size: 0.8rem;
-    color: #6b7280;
-    margin-bottom: 4px;
-  }
-
-  .field input {
-    width: 100%;
-    background: #f9fafb;
-    border: 1px solid #d1d5db;
-    border-radius: 6px;
-    padding: 9px 10px;
-    font-size: 0.95rem;
-    color: #23272f;
-  }
-
-  .field input:disabled {
-    color: #9ca3af;
-  }
-
-  .intentos-dots {
-    display: flex;
-    gap: 8px;
-  }
-
-  .dot {
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    border: 2px solid #bcd6f0;
-    background: #fff;
-  }
-
-  .dot.active {
-    background: #2b6cb0;
-    border-color: #2b6cb0;
-  }
-
-  .mensaje-resultado {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    background: #f9fafb;
-    border: 1px solid #d1d5db;
-    border-radius: 6px;
-    padding: 10px 12px;
-  }
-
-  .mensaje-resultado .signo {
-    font-weight: bold;
-    font-size: 1.1rem;
-    color: #0f766e;
-    width: 18px;
-    text-align: center;
-  }
-
-  .mensaje-resultado .texto {
-    color: #6b7280;
-    font-size: 0.85rem;
-  }
-
-  .btn {
-    width: 100%;
-    padding: 10px;
-    border-radius: 6px;
-    border: none;
-    font-weight: bold;
-    font-size: 0.9rem;
-    cursor: pointer;
-    margin-top: 6px;
-    color: #fff;
-  }
-
-  .btn-primary {
-    background: #2b6cb0;
-  }
-
-  .btn-secondary {
-    background: #0f766e;
-  }
-
-  @media (max-width: 700px) {
-    .board {
-      grid-template-columns: 1fr;
-    }
-    .vs {
-      margin: 0 auto;
-    }
-  }
-</style>
+<title>Juego: Adivinar un Número</title>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <header class="game-header">
-    <h1>Adivina el Número</h1>
-    <p class="subtitle">Jugador 1 elige un número secreto. Jugador 2 debe adivinarlo en 3 intentos.</p>
-  </header>
+  <div class="app">
 
-  <main class="board">
-
-    <!-- ===== JUGADOR 1 ===== -->
-    <section class="card">
-      <div class="card-header">
-        <h2>Jugador 1</h2>
-        <span class="badge">Elige el número</span>
+    <!-- ===== BANNER SUPERIOR ===== -->
+    <header class="banner">
+      <div class="banner-icon">🎯</div>
+      <div class="banner-text">
+        <h1>Juego: Adivinar un Número</h1>
+        <p>Adivina el número secreto antes de agotar los intentos.</p>
       </div>
+    </header>
 
-      <div class="field">
-        <label for="min">Valor mínimo</label>
-        <input type="number" id="min" value="0" disabled>
-      </div>
+    <!-- ===== CONTENIDO ===== -->
+    <main class="content">
 
-      <div class="field">
-        <label for="max">Valor máximo</label>
-        <input type="number" id="max" value="100" disabled>
-      </div>
+      <!-- ===== CONFIGURACIÓN ===== -->
+      <section class="panel panel-config">
+        <h2><span class="icon">⚙️</span> Configuración</h2>
 
-      <div class="field">
-        <label for="numeroOculto">Número oculto</label>
-        <input type="password" id="numeroOculto" placeholder="Solo tú lo sabes">
-      </div>
-
-      <div class="field">
-        <label>Intentos restantes de Jugador 2</label>
-        <div class="intentos-dots">
-          <span class="dot active"></span>
-          <span class="dot active"></span>
-          <span class="dot active"></span>
+        <div class="field">
+          <label>Intentos máximos</label>
+          <div class="stepper-input">
+            <input type="text" value="15" disabled>
+            <span class="stepper-arrows">▲▼</span>
+          </div>
         </div>
-      </div>
 
-      <button class="btn btn-primary">Guardar número</button>
-    </section>
-
-    <!-- ===== VS ===== -->
-    <div class="vs">VS</div>
-
-    <!-- ===== JUGADOR 2 ===== -->
-    <section class="card">
-      <div class="card-header">
-        <h2>Jugador 2</h2>
-        <span class="badge badge-alt">Adivina el número</span>
-      </div>
-
-      <div class="field">
-        <label for="valor">Tu intento</label>
-        <input type="number" id="valor" placeholder="Escribe un número entre 0 y 100">
-      </div>
-
-      <div class="field">
-        <label>Número de intentos</label>
-        <input type="text" id="numIntentos" value="0 / 3" disabled>
-      </div>
-
-      <div class="field">
-        <label>Resultado</label>
-        <div class="mensaje-resultado">
-          <span class="signo">?</span>
-          <span class="texto">Esperando tu intento...</span>
+        <div class="field">
+          <label>Valor mínimo</label>
+          <div class="stepper-input">
+            <input type="text" value="1" disabled>
+            <span class="stepper-arrows">▲▼</span>
+          </div>
         </div>
-      </div>
 
-      <button class="btn btn-secondary">Comprobar</button>
-    </section>
+        <div class="field">
+          <label>Valor máximo</label>
+          <div class="stepper-input">
+            <input type="text" value="100" disabled>
+            <span class="stepper-arrows">▲▼</span>
+          </div>
+        </div>
 
-  </main>
+        <button class="btn btn-save">💾 Guardar cambios</button>
+        <p class="hint">Aplica la configuración para iniciar una nueva partida.</p>
+      </section>
 
+      <!-- ===== SIMULACIÓN ===== -->
+      <section class="panel panel-sim">
+        <h2><span class="icon">🎮</span> Simulación del juego</h2>
+
+        <div class="field">
+          <label>Ingresa un número</label>
+          <div class="input-row">
+            <input type="text" placeholder="Escribe tu número aquí...">
+            <button class="btn btn-play">▶ Jugar</button>
+          </div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-card">
+            <h3>Intentos disponibles <span class="info-icon">ⓘ</span></h3>
+            <p class="stat-value">8 / 15</p>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 53%;"></div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <h3><span class="emoji-sm">🙂</span> Resultado</h3>
+            <p class="stat-value stat-value-muted">Aún no hay resultado</p>
+            <p class="stat-caption">¡Intenta adivinar el número secreto!</p>
+          </div>
+        </div>
+
+        <div class="history-card">
+          <h3><span class="emoji-sm">💬</span> Historial de intentos</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Número ingresado</th>
+                <th>Mensaje</th>
+                <th>Fecha y hora</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>45</td>
+                <td class="msg msg-low">↓ Muy bajo</td>
+                <td>02/06/2025 10:15:32</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>72</td>
+                <td class="msg msg-high">↑ Muy alto</td>
+                <td>02/06/2025 10:16:05</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>63</td>
+                <td class="msg msg-correct">✔ ¡Correcto! 🎉</td>
+                <td>02/06/2025 10:16:38</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
 
 </body>
 </html>
