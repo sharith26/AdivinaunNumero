@@ -26,7 +26,7 @@
         <div class="field">
           <label>Intentos máximos</label>
           <div class="stepper-input">
-            <input type="text" value="15" disabled>
+            <input type="number" id="cfgIntentos" value="15" min="1" max="50">
             <span class="stepper-arrows">▲▼</span>
           </div>
         </div>
@@ -34,7 +34,7 @@
         <div class="field">
           <label>Valor mínimo</label>
           <div class="stepper-input">
-            <input type="text" value="1" disabled>
+            <input type="number" id="cfgMin" value="1">
             <span class="stepper-arrows">▲▼</span>
           </div>
         </div>
@@ -42,39 +42,39 @@
         <div class="field">
           <label>Valor máximo</label>
           <div class="stepper-input">
-            <input type="text" value="100" disabled>
+            <input type="number" id="cfgMax" value="100">
             <span class="stepper-arrows">▲▼</span>
           </div>
         </div>
 
-        <button class="btn btn-save">💾 Guardar cambios</button>
-        <p class="hint">Aplica la configuración para iniciar una nueva partida.</p>
+        <button class="btn btn-save" id="btnGuardar">💾 Guardar cambios</button>
+        <p class="hint" id="cfgHint">Aplica la configuración para iniciar una nueva partida.</p>
       </section>
 
       <section class="panel panel-sim">
         <h2><span class="icon">🎮</span> Simulación del juego</h2>
 
         <div class="field">
-          <label>Ingresa un número</label>
+          <label id="labelIngresa">Ingresa un número (1 - 100)</label>
           <div class="input-row">
-            <input type="text" placeholder="Escribe tu número aquí...">
-            <button class="btn btn-play">▶ Jugar</button>
+            <input type="number" id="inputNumero" placeholder="Escribe tu número aquí...">
+            <button class="btn btn-play" id="btnJugar">▶ Jugar</button>
           </div>
         </div>
 
         <div class="stats-row">
           <div class="stat-card">
             <h3>Intentos disponibles <span class="info-icon">ⓘ</span></h3>
-            <p class="stat-value">8 / 15</p>
+            <p class="stat-value" id="intentosValue">0 / 15</p>
             <div class="progress-bar">
-              <div class="progress-fill" style="width: 53%;"></div>
+              <div class="progress-fill" id="progressFill" style="width: 100%;"></div>
             </div>
           </div>
 
           <div class="stat-card">
-            <h3><span class="emoji-sm">🙂</span> Resultado</h3>
-            <p class="stat-value stat-value-muted">Aún no hay resultado</p>
-            <p class="stat-caption">¡Intenta adivinar el número secreto!</p>
+            <h3><span class="emoji-sm" id="resultEmoji">🙂</span> Resultado</h3>
+            <p class="stat-value stat-value-muted" id="resultTexto">Aún no hay resultado</p>
+            <p class="stat-caption" id="resultCaption">¡Intenta adivinar el número secreto!</p>
           </div>
         </div>
 
@@ -89,24 +89,9 @@
                 <th>Fecha y hora</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody id="historialBody">
               <tr>
-                <td>1</td>
-                <td>45</td>
-                <td class="msg msg-low">↓ Muy bajo</td>
-                <td>02/06/2025 10:15:32</td>
-              </tr>
-              <tr>
-                <td>2</td>
-                <td>72</td>
-                <td class="msg msg-high">↑ Muy alto</td>
-                <td>02/06/2025 10:16:05</td>
-              </tr>
-              <tr>
-                <td>3</td>
-                <td>63</td>
-                <td class="msg msg-correct">✔ ¡Correcto! 🎉</td>
-                <td>02/06/2025 10:16:38</td>
+                <td colspan="4" class="empty-row">Aún no hay intentos registrados.</td>
               </tr>
             </tbody>
           </table>
@@ -116,5 +101,6 @@
     </main>
   </div>
 
+  <script src="script.js"></script>
 </body>
 </html>

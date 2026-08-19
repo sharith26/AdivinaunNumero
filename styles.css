@@ -270,6 +270,16 @@ tbody tr:last-child td {
 .msg-high { color: #e07b00; font-weight: 600; }
 .msg-correct { color: #1cae5c; font-weight: 600; }
 
+.stat-value-win { color: #1cae5c !important; }
+.stat-value-lose { color: #dc3545 !important; }
+
+.empty-row {
+  text-align: center;
+  color: #9aa2b1;
+  font-style: italic;
+  padding: 18px 10px !important;
+}
+
 @media (max-width: 760px) {
   .content {
     grid-template-columns: 1fr;
